@@ -67,13 +67,13 @@ source .env
 set +a
 
 # Process a single transcript
-python -m src.main --input ep001_remote_work.json
+python -m src.main --input sample_data/ep001_remote_work.json
 
 # With debug logging
-python -m src.main --input ep001_remote_work.json --log-level DEBUG
+python -m src.main --input sample_data/ep001_remote_work.json --log-level DEBUG
 
 # Custom output directory
-python -m src.main --input ep001_remote_work.json --output-dir my_outputs
+python -m src.main --input sample_data/ep001_remote_work.json --output-dir my_outputs
 ```
 
 **Note**: The `set -a; source .env; set +a` command exports all variables from `.env`. You need to run this in each new terminal session, or add it to your shell profile.
@@ -88,7 +88,7 @@ docker build -t podcast-agent .
 docker-compose up
 
 # Run specific file with docker run (must pass env vars manually)
-docker run --env-file .env -v $(pwd):/app podcast-agent python -m src.main --input ep002_ai_healthcare.json
+docker run --env-file .env -v $(pwd):/app podcast-agent python -m src.main --input sample_data/ep002_ai_healthcare.json
 ```
 
 **Note**: Docker Compose automatically loads the `.env` file via the `env_file` directive in `docker-compose.yml`. For `docker run`, you must explicitly pass `--env-file .env`.
@@ -210,7 +210,7 @@ LOCAL_MODEL_NAME=your-model-name
 3. **Run the application**:
 ```bash
 set -a; source .env; set +a
-python -m src.main --input ep001_remote_work.json
+python -m src.main --input sample_data/ep001_remote_work.json
 ```
 
 **Note**: Local models may produce different quality results compared to paid models like Claude. Adjust `LLM_TEMPERATURE` as needed for your model.

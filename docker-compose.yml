@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  podcast-agent:
+    build: .
+    container_name: podcast-agent
+    env_file:
+      - .env
+    volumes:
+      # Mount current directory for development
+      - .:/app
+      # Persist outputs
+      - ./outputs:/app/outputs
+    command: python -m src.main --input sample_data/ep001_remote_work.json
+    environment:
+      - PYTHONUNBUFFERED=1

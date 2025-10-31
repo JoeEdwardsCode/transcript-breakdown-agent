@@ -1,0 +1,21 @@
+# Core Framework
+langgraph>=0.2.0
+langchain-core>=0.3.0
+
+# LLM Provider
+langchain-anthropic>=0.2.0
+anthropic>=0.34.0
+
+# Optional: Local Model Support (OpenAI-compatible servers)
+langchain-openai>=0.3.0
+
+# Data Models
+pydantic>=2.0.0
+
+# Testing
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+pytest-mock>=3.12.0
+
+# Optional: Coverage
+pytest-cov>=4.1.0
